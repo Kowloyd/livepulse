@@ -1,0 +1,41 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B Builds/win -A x64
+
+      - name: Build
+        run: cmake --build Builds/win --config Release --parallel
+
+      - name: Test
+        run: ctest --test-dir Builds/win -C Release --output-on-failure --timeout 600
+
+      - name: Collect plugins
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory out | Out-Null
+          Copy-Item -Recurse "Builds/win/LivePulseAudioFX_artefacts/Release/VST3/LIVE PULSE AUDIO FX.vst3" out/
+          Copy-Item -Recurse "Builds/win/LivePulseMidiFX_artefacts/Release/VST3/LIVE PULSE MIDI FX.vst3" out/
+          Get-ChildItem -Recurse out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LIVE_PULSE-Windows-x64-VST3
+          path: out
+          if-no-files-found: error

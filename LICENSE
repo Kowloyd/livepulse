@@ -1,0 +1,11 @@
+LIVE PULSE
+Copyright (c) 2026. All rights reserved by the owner of this project.
+
+This source code was written from scratch for LIVE PULSE. It contains no code from VOXERA or any
+other proprietary plugin. Replace this file with the licence of your choice before you distribute it.
+
+Third-party software
+  JUCE 9 (https://juce.com) is not included in this package. It is available either under the AGPLv3 or
+  under the commercial JUCE licence. Publishing LIVE PULSE as a closed-source product requires a
+  commercial JUCE licence that fits your revenue; otherwise the complete product must be AGPLv3.
+  VST is a registered trademark of Steinberg Media Technologies GmbH.

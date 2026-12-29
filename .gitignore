@@ -1,0 +1,5 @@
+/Builds/
+/build*/
+.DS_Store
+.vs/
+.vscode/
